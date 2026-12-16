@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>André Fatia · CV</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:15mm 16mm 14mm 16mm}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#16140f;--ink-2:#4a463d;--muted:#7a7468;--rule:#d9d2c3;--accent:#d9481c;
+  --serif:"Instrument Serif",Georgia,serif;--sans:"Inter Tight",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:var(--sans);color:var(--ink);font-size:9.4pt;line-height:1.42;background:#fff}
+.page{width:178mm;margin:0 auto}
+@media screen{body{background:#eee;padding:20px 0}.page{background:#fff;padding:15mm 16mm;width:210mm}}
+
+/* header */
+.head{display:grid;grid-template-columns:1fr 27mm;gap:8mm;align-items:end;padding-bottom:5mm;border-bottom:1.2pt solid var(--ink)}
+.head h1{font-family:var(--serif);font-weight:400;font-size:34pt;line-height:1;letter-spacing:-.01em}
+.head .role{margin-top:2.2mm;font-size:10.5pt;font-weight:500}
+.head .role em{font-family:var(--serif);font-style:italic;color:var(--accent);font-size:12.5pt;font-weight:400}
+.head .meta{margin-top:2.6mm;font-family:var(--mono);font-size:7.4pt;letter-spacing:.03em;color:var(--ink-2);line-height:1.6}
+.head .meta a{color:inherit;text-decoration:none}
+.head img{width:27mm;height:34mm;object-fit:cover;object-position:50% 18%;display:block}
+
+/* sections */
+section{margin-top:5mm}
+h2{font-family:var(--mono);font-weight:500;font-size:7.6pt;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:2.2mm}
+.profile{font-size:10pt;line-height:1.5;color:var(--ink)}
+
+/* strengths: two columns, no boxes */
+.strengths{display:grid;grid-template-columns:1fr 1fr;column-gap:7mm;row-gap:2.6mm}
+.strengths div{break-inside:avoid}
+.strengths b{display:block;font-weight:600;font-size:9.4pt;margin-bottom:.4mm}
+.strengths p{color:var(--ink-2);font-size:8.7pt;line-height:1.42}
+
+/* experience */
+.job{display:grid;grid-template-columns:31mm 1fr;column-gap:5mm;padding:2.8mm 0;border-top:.5pt solid var(--rule);break-inside:avoid}
+.job:first-of-type{border-top:0;padding-top:0}
+.when{font-family:var(--mono);font-size:7.3pt;color:var(--ink-2);line-height:1.55;letter-spacing:.02em}
+.job h3{font-family:var(--serif);font-weight:400;font-size:14pt;line-height:1.1}
+.job h3 .tag{font-family:var(--mono);font-size:6.6pt;letter-spacing:.1em;color:var(--accent);vertical-align:middle;margin-left:2mm;text-transform:uppercase}
+.job .title{font-weight:600;font-size:9.2pt;margin:.6mm 0 1.4mm}
+.job ul{list-style:none}
+.job li{position:relative;padding-left:3.6mm;margin-top:.9mm;color:var(--ink-2)}
+.job li::before{content:"–";position:absolute;left:0;color:var(--accent)}
+.job li strong{color:var(--ink);font-weight:600}
+.job .intro{color:var(--ink-2)}
+.clients{margin-top:1.6mm}
+.clients li b{color:var(--ink);font-weight:600}
+
+/* bottom grid */
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;column-gap:6mm;row-gap:3mm}
+.grid3 div{break-inside:avoid}
+.grid3 b{display:block;font-family:var(--mono);font-weight:500;font-size:6.9pt;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin-bottom:.8mm}
+.grid3 p{font-size:8.5pt;color:var(--ink-2);line-height:1.42}
+.keep{break-inside:avoid}
+.pb{break-before:page;border-top:0;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="head">
+  <div>
+    <h1>André Fatia</h1>
+    <div class="role">Engineering leader · <em>AI-native delivery</em> · platforms where correctness matters</div>
+    <div class="meta">
+      Ticino, Switzerland &amp; Lisbon, Portugal · Remote-first<br>
+      <a href="mailto:alfatia10@gmail.com">alfatia10@gmail.com</a> · linkedin.com/in/andré-fatia-60b11058<br>
+      English · Portuguese · Italian
+    </div>
+  </div>
+  <img src="portrait.jpg" alt="Portrait of André Fatia">
+</header>
+
+<section>
+  <h2>Profile</h2>
+  <p class="profile">CTO and engineering leader with 10+ years building products and teams. Led up to 10 engineers and designers across client projects, and built a fintech platform with a four-person team that processed <strong>$70.9M</strong> in payment volume in 2025. I run engineering with AI agents, with automated review and test gates and human approval on anything that moves money or touches security. Most interested in where AI meets the real world: robotics, games and applied AI.</p>
+</section>
+
+<section>
+  <h2>What I bring</h2>
+  <div class="strengths">
+    <div><b>AI-native engineering at team scale</b><p>Designed and run an agent-driven delivery system: parallel AI workers on isolated branches, feeding automated review, tests and docs before a merge request opens. Humans keep merge authority. Merged changes per month rose from about 30 to about 80 with the same team.</p></div>
+    <div><b>Platforms where correctness matters</b><p>Led the build of a digital banking platform: ledger postings, payments and settlement, fees, approval and four-eyes controls, client API, KYC, audit trails, staff roles.</p></div>
+    <div><b>Security and incident response</b><p>Containment and recovery after a production incident: forensic log review, web application firewall and origin lock, secret rotation, least-privilege credentials, log redaction, notification with counsel.</p></div>
+    <div><b>Leadership and delivery</b><p>Own roadmaps and decide what to build, defer or kill. Hire and mentor engineers; work with founders, legal, compliance and investors. GitLab CI, AWS, Docker, supply-chain hardening.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Experience</h2>
+
+  <div class="job">
+    <div class="when">2025 – present<br>Switzerland · remote</div>
+    <div>
+      <h3>Stealth digital bank <span class="tag">Pre-launch</span></h3>
+      <div class="title">Chief Technology Officer</div>
+      <ul>
+        <li>Lead technology for a regulated digital bank being built for launch: web, admin and mobile apps, backend, client API and vendor integrations.</li>
+        <li>Built and run the AI-agent engineering workflow, with every money-path change reviewed before it lands.</li>
+        <li>Designed the money path: ledger postings, fees and statements, approval rules, held-transaction lifecycles and two-person controls.</li>
+        <li>Drove security and supply-chain hardening, including a crypto-agility layer ready for post-quantum migration.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="job">
+    <div class="when">Nov 2022 – 2026<br>Zug, Switzerland</div>
+    <div>
+      <h3>Skyline Digital AG</h3>
+      <div class="title">Co-founder &amp; Chief Technology Officer</div>
+      <ul>
+        <li>Built the payments platform and engineering team (up to 4 engineers) from day one: React, React Native, Node.js, AWS, serverless.</li>
+        <li><strong>$70.9M in payment volume across 1,200+ transactions in 2025.</strong></li>
+        <li>Moved delivery to AI agents in early 2026: <strong>merged changes per month up ~2.7× (≈30 → ≈80) with the same team.</strong></li>
+        <li>Led incident response and security hardening after a production breach.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="job pb">
+    <div class="when">Apr 2016 – Oct 2022<br>Zurich &amp; Lisbon</div>
+    <div>
+      <h3>The Code Venture</h3>
+      <div class="title">Founder &amp; Fractional CTO</div>
+      <p class="intro">Software company building products for startups and organisations, with up to 10 engineers and designers across concurrent client projects: interim CTO, architecture, and hands-on delivery from concept to launch. Selected clients:</p>
+      <ul class="clients">
+        <li><b>OTO</b>, voice-AI startup later acquired by Unity (2021): built a desktop app that put OTO's voice-emotion model to work on live speech.</li>
+        <li><b>Pego</b> (UK): built the initial product for an AI- and IoT-driven cleaning and facilities platform.</li>
+        <li><b>ScorePad</b> (Zurich): built the complete iPad sheet-music app: read and edit scores, personal library, uploads, drag-and-drop editing.</li>
+        <li><b>Switzerland Global Enterprise</b>: built FIND International Mandates, a multi-role data platform for Swiss cleantech companies, and migrated its legacy database.</li>
+        <li><b>MetaMask</b> (ConsenSys, US): engineer on the mobile app, working on front-end features, testing and security.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="job">
+    <div class="when">Jul 2019 – Jan 2022<br>Lisbon, Portugal</div>
+    <div>
+      <h3>Lisbon Tech Guide</h3>
+      <div class="title">Head of Technology</div>
+      <ul><li>Owned the technical roadmap and led the development team; introduced delivery practices that shortened release cycles.</li></ul>
+    </div>
+  </div>
+
+  <div class="job">
+    <div class="when">Sep 2015 – Apr 2016<br>Zurich, Switzerland</div>
+    <div>
+      <h3>Sherpany</h3>
+      <div class="title">Full-Stack Developer</div>
+      <ul><li>Full-stack development of enterprise board-meeting software.</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="keep">
+  <h2>Toolbox</h2>
+  <div class="grid3">
+    <div><b>Engineering</b><p>TypeScript, Node.js, NestJS, React, React Native, PostgreSQL, Prisma, MongoDB, API design, Playwright, Vitest, Jest</p></div>
+    <div><b>AI</b><p>Agentic coding (Claude, Codex), multi-agent orchestration, automated review pipelines, LLM tooling, evaluation and quality gates</p></div>
+    <div><b>Infrastructure</b><p>AWS (WAF, CloudFront, S3, Secrets Manager, CloudTrail), Render, GitLab CI and runners, Docker, observability</p></div>
+    <div><b>Security</b><p>Incident response, secrets management, least privilege, supply-chain security, audit trails</p></div>
+    <div><b>Languages</b><p>English (professional) · Portuguese (native) · Italian (good understanding, improving spoken)</p></div>
+    <div><b>Education</b><p>Professional diploma (EQF 4), Management and Systems Programming, Escola Profissional Bento de Jesus Caraça, Portugal</p></div>
+  </div>
+</section>
+
+</div>
+</body>
+</html>

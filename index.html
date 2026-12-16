@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>André Fatia: Engineering leader, AI-native delivery</title>
+<meta name="description" content="André Fatia: CTO and engineering leader. AI-native software delivery, platforms where correctness matters, security. Ticino and Lisbon.">
+<meta property="og:title" content="André Fatia: Engineering leader, AI-native delivery">
+<meta property="og:description" content="CTO and engineering leader building with AI agents. Robotics, games, applied AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3efe6; --paper-2:#ebe5d8; --ink:#16140f; --ink-2:#4a463d; --rule:#d6cfbf;
+  --signal:#e2531f; --signal-soft:#e2531f22; --signal-text:#a93c0d;
+  --serif:"Instrument Serif", Georgia, serif;
+  --sans:"Inter Tight", system-ui, -apple-system, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, monospace;
+  --w:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper); color:var(--ink); font-family:var(--sans); font-size:17px; line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(circle at 1px 1px, #16140f0d 1px, transparent 0);
+  background-size:22px 22px;
+}
+a{color:inherit;text-decoration-color:var(--signal);text-underline-offset:3px}
+a:hover{color:var(--signal)}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 28px}
+.mono{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2)}
+
+/* top bar */
+header.bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 88%,transparent);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+header.bar .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+header.bar nav a{margin-left:22px;text-decoration:none}
+header.bar .name{font-family:var(--serif);font-size:22px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--signal);margin-right:8px;
+  box-shadow:0 0 0 4px var(--signal-soft);vertical-align:1px}
+
+/* hero */
+.hero{padding:88px 0 72px;border-bottom:1px solid var(--rule)}
+.hero .grid{display:grid;grid-template-columns:1.25fr .9fr;gap:56px;align-items:center}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(46px,7vw,92px);line-height:.98;letter-spacing:-.015em}
+.hero h1 em{color:var(--signal);font-style:italic}
+.hero p.lede{margin-top:28px;font-size:20px;max-width:34ch;color:var(--ink-2)}
+.hero .meta{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px 26px}
+.cta{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap}
+.btn{font-family:var(--mono);font-size:13px;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;
+  padding:13px 18px;border:1px solid var(--ink);display:inline-block}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn.primary:hover{background:var(--signal);border-color:var(--signal);color:var(--paper)}
+.btn:hover{border-color:var(--signal)}
+
+/* signature: agent lanes into a gate */
+.lanes{width:100%;height:auto;display:block}
+.lanes .lane{fill:none;stroke:var(--ink);stroke-width:1.3;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 2.2s cubic-bezier(.6,.1,.2,1) forwards}
+.lanes .lane:nth-of-type(2){animation-delay:.12s}.lanes .lane:nth-of-type(3){animation-delay:.24s}
+.lanes .lane:nth-of-type(4){animation-delay:.36s}.lanes .lane:nth-of-type(5){animation-delay:.48s}
+.lanes .lane:nth-of-type(6){animation-delay:.6s}
+.lanes .ghost{fill:none;stroke:var(--ink-2);stroke-width:1.1;stroke-dasharray:2 5;opacity:0;animation:pop .6s .9s forwards}
+.lanes .gate{fill:var(--paper);stroke:var(--ink);stroke-width:1.3}
+.lanes .out{fill:none;stroke:var(--signal);stroke-width:2.2;stroke-dasharray:200;stroke-dashoffset:200;animation:draw 1s 2.1s ease-out forwards}
+.lanes .pulse{fill:var(--signal);opacity:0;animation:pop .5s 2.9s forwards}
+.lanes text{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;fill:var(--ink-2);text-transform:uppercase}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{to{opacity:1}}
+.caption{margin-top:12px}
+
+/* sections */
+section{padding:84px 0;border-bottom:1px solid var(--rule)}
+.sec-head{display:grid;grid-template-columns:220px 1fr;gap:40px;margin-bottom:40px}
+.sec-head h2{font-family:var(--serif);font-weight:400;font-size:44px;line-height:1}
+.sec-head .mono{padding-top:10px}
+.cols{display:grid;grid-template-columns:220px 1fr;gap:40px}
+
+/* capabilities */
+.caps{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--ink)}
+.cap{padding:28px 28px 30px 0;border-bottom:1px solid var(--rule)}
+.cap:nth-child(odd){border-right:1px solid var(--rule)}
+.cap:nth-child(even){padding-left:28px}
+.cap h3{font-size:19px;font-weight:600;margin-bottom:8px;letter-spacing:-.005em}
+.cap .n{font-family:var(--mono);font-size:12px;color:var(--signal-text);display:block;margin-bottom:10px}
+.cap p{color:var(--ink-2);font-size:16px}
+
+/* experience */
+.role{display:grid;grid-template-columns:220px 1fr;gap:40px;padding:34px 0;border-top:1px solid var(--rule)}
+.role:first-child{border-top:1px solid var(--ink)}
+.role .when{font-family:var(--mono);font-size:12.5px;color:var(--ink-2);line-height:1.8}
+.role h3{font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.05}
+.role .title{font-weight:600;margin:6px 0 14px}
+.role .tag{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;
+  border:1px solid var(--rule);padding:3px 8px;margin-left:10px;vertical-align:4px;color:var(--ink-2)}
+.role ul{list-style:none}
+.role li{padding-left:20px;position:relative;margin:7px 0;color:var(--ink-2)}
+.role li::before{content:"";position:absolute;left:0;top:.72em;width:9px;height:1px;background:var(--signal)}
+
+/* clients */
+.clients{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin-top:18px;border-top:1px solid var(--rule)}
+.client{padding:22px 24px 22px 0;border-bottom:1px solid var(--rule)}
+.client:nth-child(odd){border-right:1px solid var(--rule)}
+.client:nth-child(even){padding-left:24px}
+.client h4{font-size:17px;font-weight:600;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.client h4 small{font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--signal-text);font-weight:400}
+.client p{color:var(--ink-2);font-size:15.5px;margin-top:6px}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px 40px}
+.skills h4{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--signal-text);font-weight:500;margin-bottom:10px}
+.skills p{color:var(--ink-2);font-size:15.5px}
+
+/* contact */
+.contact{background:var(--ink);color:var(--paper);border:0}
+.contact h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6vw,76px);line-height:1}
+.contact h2 em{color:var(--signal)}
+.contact .mono{color:#b9b3a6}
+.contact a{color:var(--paper)}
+.contact .links{margin-top:34px;display:flex;flex-wrap:wrap;gap:14px}
+.contact .btn{border-color:#f3efe655;color:var(--paper)}
+.contact .btn:hover{border-color:var(--signal);color:var(--signal)}
+.contact .grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.75fr);gap:64px;align-items:end}
+.portrait{margin:0}
+.portrait .ph{position:relative;isolation:isolate}
+.portrait img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.portrait .ph::after{content:"";position:absolute;inset:14px -14px -14px 14px;border:1px solid var(--signal);z-index:-1}
+.portrait figcaption{margin-top:26px;color:#b9b3a6}
+@media (max-width:820px){.contact .grid{grid-template-columns:1fr;gap:48px}.portrait{max-width:320px}}
+footer{padding:26px 0;background:var(--ink);color:#8d877b;border-top:1px solid #2a2720}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:860px){
+  .hero .grid,.sec-head,.cols,.role{grid-template-columns:1fr;gap:18px}
+  .caps,.clients{grid-template-columns:1fr}
+  .cap,.cap:nth-child(even),.client,.client:nth-child(even){padding-left:0;border-right:0}
+  header.bar nav{display:none}
+  section{padding:60px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  .lanes .lane,.lanes .out{animation:none;stroke-dashoffset:0}.lanes .pulse{animation:none;opacity:1}
+  .reveal{opacity:1;transform:none;transition:none}
+}
+@media print{
+  @page{size:A4;margin:14mm 14mm 14mm 14mm}
+  body{background:#fff;font-size:9.5pt;line-height:1.45}
+  .wrap{max-width:none;padding:0}
+  header.bar,.cta,.lanes,.caption,.contact .btn-pdf,footer{display:none}
+  .hero{padding:0 0 10px}
+  .hero .grid,.hero>.wrap>div{display:block}
+  .hero h1{font-size:22pt;line-height:1.05}
+  .hero p.lede{font-size:10pt;max-width:none;margin-top:8px}
+  section{padding:12px 0;page-break-inside:auto}
+  .sec-head{grid-template-columns:1fr;gap:2px;margin-bottom:8px}
+  .sec-head h2{font-size:15pt}
+  .sec-head .mono{padding-top:0}
+  .cols,.role{grid-template-columns:110px 1fr;gap:14px}
+  .caps,.clients{display:grid !important;grid-template-columns:1fr 1fr !important}
+  .cap,.client{border-right:0 !important;border-left:0 !important;border-top:0 !important}
+  .cap{padding:8px 12px 8px 0}.cap:nth-child(even){padding-left:12px}
+  .cap h3{font-size:10.5pt;margin-bottom:2px}.cap .n{display:none}
+  .cap p,.client p,.skills p,.role li{font-size:9pt}
+  .cap,.client,.role{page-break-inside:avoid}
+  .role{padding:10px 0}
+  .role h3{font-size:14pt}
+  .role .title{margin:2px 0 4px}
+  .role li{margin:2px 0}
+  .clients{margin-top:6px}
+  .client{padding:7px 12px 7px 0}.client:nth-child(even){padding-left:12px}
+  .client h4{font-size:10pt}
+  .skills{grid-template-columns:repeat(3,1fr);gap:8px 18px}
+  .reveal{opacity:1;transform:none}
+  .contact{background:#fff;color:#000;padding-top:14px}
+  .contact h2{font-size:15pt}
+  .contact .mono{color:var(--ink-2)}
+  .contact a,.contact .btn{color:#000;border:0;padding:0}
+  .contact .links{margin-top:6px;gap:16px}
+  .contact a.li{font-size:0}.contact a.li::after{content:"linkedin.com/in/andré-fatia-60b11058";font-size:9.5pt}
+  .contact .grid{grid-template-columns:1fr 90px;gap:20px;align-items:center}
+  .portrait .ph::after,.portrait figcaption{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <span class="name">André Fatia</span>
+    <nav class="mono">
+      <a href="#work">What I bring</a>
+      <a href="#experience">Experience</a>
+      <a href="#clients">Selected work</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="wrap grid">
+    <div>
+      <p class="mono"><span class="dot"></span>Ticino &amp; Lisbon · Remote-first · EN · PT · IT</p>
+      <h1 style="margin-top:22px">I lead engineering teams that build with <em>AI agents</em>, without lowering the bar.</h1>
+      <p class="lede">CTO and engineering leader, 10+ years. Built a fintech platform with four engineers that processed $70.9M in 2025; led up to ten engineers and designers across client work. Most interested in where AI meets the physical world: robotics, games, applied AI.</p>
+      <div class="meta mono">
+        <span>CTO · Stealth digital bank</span><span>Co-founder · Skyline Digital</span><span>Founder · The Code Venture</span>
+      </div>
+      <div class="cta">
+        <a class="btn primary" href="#contact">Get in touch</a>
+        <a class="btn" href="#experience">See experience</a>
+      </div>
+    </div>
+    <figure>
+      <svg class="lanes" viewBox="0 0 420 300" aria-hidden="true">
+        <path class="lane" d="M10 40 C 150 40, 190 140, 250 150"/>
+        <path class="lane" d="M10 82 C 150 82, 190 145, 250 150"/>
+        <path class="lane" d="M10 124 C 150 124, 190 148, 250 150"/>
+        <path class="lane" d="M10 176 C 150 176, 190 152, 250 150"/>
+        <path class="lane" d="M10 218 C 150 218, 190 155, 250 150"/>
+        <path class="lane" d="M10 260 C 150 260, 190 160, 250 150"/>
+        <path class="ghost" d="M10 288 C 150 288, 190 164, 250 150"/>
+        <rect class="gate" x="246" y="112" width="58" height="76" rx="2"/>
+        <text x="256" y="140">review</text><text x="256" y="154">tests</text><text x="256" y="168">human</text>
+        <path class="out" d="M304 150 L 400 150"/>
+        <circle class="pulse" cx="404" cy="150" r="5"/>
+        <text x="10" y="24">parallel agent lanes · scales with the work</text>
+        <text x="330" y="140">ships</text>
+      </svg>
+      <figcaption class="mono caption">How I run delivery: parallel agents, one gate, human merge authority.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head"><span class="mono">01 / What I bring</span><h2>Built for systems where mistakes cost something.</h2></div>
+    <div class="cols"><div></div>
+      <div class="caps">
+        <div class="cap reveal"><span class="n">A</span><h3>AI-native engineering at team scale</h3>
+          <p>I designed and run an agent-driven delivery system: parallel AI workers that scale with the work, each on its own branch, feeding automated review, tests and docs before a merge request opens. Humans keep merge authority. A small team ships at the pace of a much larger one.</p></div>
+        <div class="cap reveal"><span class="n">B</span><h3>Platforms where correctness matters</h3>
+          <p>I led the build of a digital banking platform: ledger postings on a core-banking ledger, payments and settlement, fees, approval and four-eyes controls, client API, KYC, audit trails, staff roles.</p></div>
+        <div class="cap reveal"><span class="n">C</span><h3>Security and incident response</h3>
+          <p>Containment and recovery after a production security incident: forensic log review, web application firewall and origin lock, secret rotation, least-privilege credentials, log redaction, coordinated notification with counsel.</p></div>
+        <div class="cap reveal"><span class="n">D</span><h3>Delivery infrastructure</h3>
+          <p>GitLab CI and self-managed runners, Docker, reproducible builds, AWS and Render, software supply-chain hardening: lockfile age gates, install-script controls, pinned and verified CI images.</p></div>
+        <div class="cap reveal"><span class="n">E</span><h3>Early AI products</h3>
+          <p>Built client apps around AI before today’s tools: a desktop app running OTO’s voice-emotion model, and the first product for Pego’s AI- and sensor-driven cleaning platform.</p></div>
+        <div class="cap reveal"><span class="n">F</span><h3>Leadership</h3>
+          <p>I own roadmaps and decide what to build, defer or kill. I hire and mentor engineers, and work directly with founders, legal, compliance and investors.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head"><span class="mono">02 / Experience</span><h2>Where I've led.</h2></div>
+    <div>
+      <article class="role reveal">
+        <div class="when">2025 – present<br>Switzerland · remote</div>
+        <div>
+          <h3>Stealth digital bank <span class="tag">Pre-launch</span></h3>
+          <div class="title">Chief Technology Officer</div>
+          <ul>
+            <li>Lead technology for a regulated digital bank being built for launch: web, admin and mobile apps, backend, client API and vendor integrations.</li>
+            <li>Built and run the AI-agent engineering workflow: parallel delivery through automated review and test gates, with every money-path change reviewed before it lands.</li>
+            <li>Designed the money path: ledger postings, fees and statements, approval rules, held-transaction lifecycles and two-person controls.</li>
+            <li>Drove security and supply-chain hardening, including a crypto-agility layer ready for post-quantum migration.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="role reveal">
+        <div class="when">Nov 2022 – 2026<br>Zug, Switzerland</div>
+        <div>
+          <h3>Skyline Digital AG</h3>
+          <div class="title">Co-founder &amp; Chief Technology Officer</div>
+          <ul>
+            <li>Co-founded a Swiss crypto-payments and digital-asset company; built its platform and team (up to 4 engineers) from day one: React, React Native, Node.js, AWS, serverless.</li>
+            <li><strong>$70.9M payment volume across 1,200+ transactions in 2025.</strong></li>
+            <li>Moved delivery to AI agents in early 2026 and rebuilt and scaled the payments platform: <strong>merged changes per month up ~2.7× (≈30 → ≈80) with the same team</strong>.</li>
+            <li>Led incident response and security hardening after a production breach.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="role reveal" id="clients">
+        <div class="when">Apr 2016 – Oct 2022<br>Zurich &amp; Lisbon</div>
+        <div>
+          <h3>The Code Venture</h3>
+          <div class="title">Founder &amp; Fractional CTO</div>
+          <ul><li>Software company building products for startups and organisations, with up to 10 engineers and designers across concurrent client projects: interim CTO, architecture, and hands-on delivery from concept to launch.</li></ul>
+          <div class="clients">
+            <div class="client"><h4>OTO <small>Voice AI · later acquired by Unity</small></h4>
+              <p>Built a desktop app that put OTO's voice-emotion AI model to work on live speech, showing the emotion detected in the voice.</p></div>
+            <div class="client"><h4>Pego <small>AI · IoT · UK</small></h4>
+              <p>Built the initial product for an AI- and sensor-driven cleaning and facilities platform that directs operatives where they're needed.</p></div>
+            <div class="client"><h4>ScorePad <small>Music · Zurich</small></h4>
+              <p>Built the complete iPad app: read and edit scores, a personal library, uploads, rich drag-and-drop editing.</p></div>
+            <div class="client"><h4>Switzerland Global Enterprise <small>Public-private</small></h4>
+              <p>Built FIND International Mandates, a multi-role, data-heavy web application for Swiss cleantech companies, and migrated its legacy database.</p></div>
+            <div class="client"><h4>MetaMask <small>ConsenSys · US</small></h4>
+              <p>Engineer on the MetaMask mobile app: front-end features, testing and security.</p></div>
+          </div>
+        </div>
+      </article>
+      <article class="role reveal">
+        <div class="when">Jul 2019 – Jan 2022<br>Lisbon, Portugal</div>
+        <div><h3>Lisbon Tech Guide</h3><div class="title">Head of Technology</div>
+          <ul><li>Owned the technical roadmap and led the development team; introduced delivery practices that shortened release cycles.</li></ul></div>
+      </article>
+      <article class="role reveal">
+        <div class="when">Sep 2015 – Apr 2016<br>Zurich, Switzerland</div>
+        <div><h3>Sherpany</h3><div class="title">Full-Stack Developer</div>
+          <ul><li>Full-stack development of enterprise board-meeting software.</li></ul></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="mono">03 / Toolbox</span><h2>What I work with.</h2></div>
+    <div class="cols"><div></div>
+      <div class="skills">
+        <div><h4>Engineering</h4><p>TypeScript, Node.js, NestJS, React, React Native, PostgreSQL, Prisma, MongoDB, API design, Playwright, Vitest, Jest</p></div>
+        <div><h4>AI</h4><p>Agentic coding (Claude, Codex), multi-agent orchestration, automated review pipelines, LLM tooling, evaluation and quality gates</p></div>
+        <div><h4>Infrastructure</h4><p>AWS (WAF, CloudFront, S3, Secrets Manager, CloudTrail), Render, GitLab CI and runners, Docker, observability</p></div>
+        <div><h4>Security</h4><p>Incident response, secrets management, least privilege, supply-chain security, audit trails</p></div>
+        <div><h4>Languages</h4><p>English (professional) · Portuguese (native) · Italian (good understanding, improving spoken)</p></div>
+        <div><h4>Education</h4><p>Professional diploma (EQF 4), Management and Systems Programming, Escola Profissional Bento de Jesus Caraça, Portugal</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <p class="mono">04 / Contact</p>
+        <h2 style="margin-top:18px">Building something ambitious?<br><em>Let’s talk.</em></h2>
+        <div class="links">
+          <a class="btn" href="mailto:alfatia10@gmail.com">alfatia10@gmail.com</a>
+          <a class="btn li" href="https://www.linkedin.com/in/andr%C3%A9-fatia-60b11058/" rel="noopener">LinkedIn</a>
+          <a class="btn btn-pdf" href="andre-fatia-cv.pdf" download>Download CV (PDF)</a>
+        </div>
+      </div>
+      <figure class="portrait">
+        <div class="ph"><img src="portrait.jpg" alt="Portrait of André Fatia" width="960" height="1200"></div>
+        <figcaption class="mono">André Fatia · Ticino &amp; Lisbon</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap mono"><span>© 2026 André Fatia</span><span>Ticino, Switzerland · Lisbon, Portugal</span></div></footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
